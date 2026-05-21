@@ -1,0 +1,7 @@
+# Files that should NOT be deployed to Vercel
+_old_index.html
+*.bak
+*.tmp
+.DS_Store
+node_modules
+README.md

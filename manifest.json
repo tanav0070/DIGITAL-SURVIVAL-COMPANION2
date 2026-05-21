@@ -1,0 +1,21 @@
+{
+  "name": "Digital Survival Companion",
+  "short_name": "DSC",
+  "description": "Real-time emergency alerts, survival guides, and smart tools. Available 24/7, even offline.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a0d12",
+  "theme_color": "#ff6b00",
+  "categories": ["utilities", "health", "lifestyle"],
+  "lang": "en",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

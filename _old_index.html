@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Digital Survival Companion – Your real-time emergency survival assistant." />
+  <title>Digital Survival Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@300;400;500;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>window.DSC_INITIAL_PAGE = 'home';</script>
+</head>
+
+<body class="horizontal-mode">
+
+  <!-- =====================================================
+       NAVIGATION
+  ===================================================== -->
+  <header>
+    <nav id="navbar" role="navigation" aria-label="Main navigation">
+      <div class="nav-inner">
+        <a href="#home" data-page="home" class="nav-logo" aria-label="Digital Survival Companion Home">
+          <div class="logo-icon" aria-hidden="true">🛡️</div>
+          DSC<span>.</span>
+        </a>
+
+        <ul class="nav-links" role="list">
+          <li><a href="#home"      data-page="home"      class="nav-link">Home</a></li>
+          <li><a href="#guides"    data-page="guides"    class="nav-link">Guides</a></li>
+          <li><a href="#tools"     data-page="tools"     class="nav-link">Tools</a></li>
+          <li><a href="#resources" data-page="resources" class="nav-link">Resources</a></li>
+          <li><a href="#contact"   data-page="contact"   class="nav-link">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button id="theme-toggle" aria-label="Toggle light/dark mode" title="Toggle theme">🌙</button>
+          <button id="sos-btn" aria-label="SOS Emergency" onclick="openSOSModal()">🆘 SOS</button>
+          <button id="hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" role="navigation" aria-label="Mobile navigation">
+      <a href="#home"      data-page="home"      class="nav-link">🏠 Home</a>
+      <a href="#guides"    data-page="guides"    class="nav-link">📖 Survival Guides</a>
+      <a href="#tools"     data-page="tools"     class="nav-link">⚙️ Emergency Tools</a>
+      <a href="#resources" data-page="resources" class="nav-link">📋 Resources</a>
+      <a href="#contact"   data-page="contact"   class="nav-link">✉️ Contact / Help</a>
+    </div>
+  </header>
+
+  <!-- =====================================================
+       HORIZONTAL PAGE PROGRESS / CONTROLS
+  ===================================================== -->
+  <div id="h-progress" aria-hidden="true">
+    <div id="h-progress-fill"></div>
+  </div>
+  <button id="h-prev" class="h-arrow" aria-label="Previous page">‹</button>
+  <button id="h-next" class="h-arrow h-arrow-right" aria-label="Next page">›</button>
+
+  <!-- =====================================================
+       HORIZONTAL SCROLLER — 5 PAGES
+  ===================================================== -->
+  <main id="h-scroller" role="main">
+
+    <!-- ========== PAGE 1 · HOME ========== -->
+    <section class="h-page" id="page-home" data-page-name="home" aria-labelledby="hero-title">
+      <div class="h-page-inner">
+
+        <div class="page-tag">PAGE 1 / 5 · OVERVIEW &amp; LIVE STATUS</div>
+
+        <section id="home" class="hero-section">
+          <div class="hero-grid-bg" aria-hidden="true"></div>
+          <div class="hero-content">
+            <div class="hero-text">
+              <p class="hero-eyebrow">Emergency Preparedness Platform</p>
+              <h1 class="hero-title" id="hero-title">
+                Digital
+                <span class="accent">Survival</span>
+                Companion
+              </h1>
+              <p class="hero-desc">
+                Real-time alerts, survival guides, and smart tools — everything you need to stay safe during any emergency. Available 24/7, even offline.
+              </p>
+              <div class="hero-buttons">
+                <a href="#tools" data-page="tools" class="btn btn-primary btn-lg">⚡ Open Tools</a>
+                <a href="#guides" data-page="guides" class="btn btn-outline btn-lg">📖 View Guides</a>
+              </div>
+              <div class="hero-stats">
+                <div class="stat-item">
+                  <span class="stat-value">24/7</span>
+                  <span class="stat-label">Live Monitoring</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-value">50+</span>
+                  <span class="stat-label">Survival Guides</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-value">4</span>
+                  <span class="stat-label">Emergency APIs</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-visual" aria-hidden="true">
+              <div class="hero-radar">
+                <div class="radar-ring"></div>
+                <div class="radar-ring"></div>
+                <div class="radar-ring"></div>
+                <div class="radar-cross"></div>
+                <div class="radar-sweep"></div>
+                <div class="radar-center"></div>
+                <div class="radar-blip" style="top:28%;left:62%;animation-delay:.8s"></div>
+                <div class="radar-blip" style="top:60%;left:38%;animation-delay:1.6s;background:#e53e3e;"></div>
+                <div class="radar-blip" style="top:44%;left:75%;animation-delay:2.3s"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Live weather strip -->
+        <div id="weather-strip" role="region" aria-label="Live weather information">
+          <div class="weather-inner">
+            <span class="weather-label">🌐 Live Weather</span>
+            <div id="weather-content">
+              <span id="weather-loading">📡 Fetching weather data…</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live alerts -->
+        <section id="alerts-feed" class="section-sm" aria-labelledby="alerts-heading">
+          <div class="container">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px;">
+              <div>
+                <h2 class="section-title" id="alerts-heading" style="font-size:1.6rem;">Live <span>Alerts</span></h2>
+                <div class="divider"></div>
+              </div>
+              <span class="badge badge-danger" aria-live="polite">🔴 Live Feed</span>
+            </div>
+            <div class="alerts-feed" id="alerts-container" role="feed" aria-label="Emergency alerts"></div>
+          </div>
+        </section>
+
+        <p class="page-hint">→ Slide right for Survival Guides</p>
+      </div>
+    </section>
+
+    <!-- ========== PAGE 2 · GUIDES ========== -->
+    <section class="h-page" id="page-guides" data-page-name="guides" aria-labelledby="guides-heading">
+      <div class="h-page-inner">
+
+        <div class="page-tag">PAGE 2 / 5 · KNOWLEDGE BASE</div>
+
+        <section id="survival-guides" class="section" aria-labelledby="guides-heading">
+          <div class="container">
+            <div>
+              <span class="badge badge-warn" style="margin-bottom:12px;">📖 Reference Material</span>
+              <h2 class="section-title" id="guides-heading" style="font-size:2.4rem;">Survival <span>Guides</span></h2>
+              <div class="divider"></div>
+              <p style="color:var(--clr-muted);max-width:520px;margin-bottom:24px;">
+                Step-by-step emergency protocols for the most common disaster scenarios. Tap any section to expand.
+              </p>
+            </div>
+
+            <div class="guide-tabs" role="tablist" aria-label="Disaster categories">
+              <button class="guide-tab active" role="tab" aria-selected="true"  aria-controls="guide-flood"     data-guide="flood">🌊 Flood</button>
+              <button class="guide-tab"        role="tab" aria-selected="false" aria-controls="guide-fire"      data-guide="fire">🔥 Fire</button>
+              <button class="guide-tab"        role="tab" aria-selected="false" aria-controls="guide-earthquake" data-guide="earthquake">🌍 Earthquake</button>
+              <button class="guide-tab"        role="tab" aria-selected="false" aria-controls="guide-medical"   data-guide="medical">🏥 Medical</button>
+              <button class="guide-tab"        role="tab" aria-selected="false" aria-controls="guide-cyclone"   data-guide="cyclone">🌀 Cyclone</button>
+            </div>
+
+            <div id="guide-flood" class="guide-panel active" role="tabpanel">
+              <div class="guide-header">
+                <div class="guide-icon-wrap" style="background:rgba(49,130,206,.15);font-size:2rem;">🌊</div>
+                <div>
+                  <h3 style="font-size:1.2rem;font-weight:700;color:var(--clr-heading);">Flood Emergency Protocol</h3>
+                  <p style="color:var(--clr-muted);font-size:.85rem;">Know what to do before, during, and after a flood.</p>
+                </div>
+              </div>
+              <div id="flood-accordions"></div>
+            </div>
+
+            <div id="guide-fire" class="guide-panel" role="tabpanel">
+              <div class="guide-header">
+                <div class="guide-icon-wrap" style="background:rgba(229,62,62,.15);font-size:2rem;">🔥</div>
+                <div>
+                  <h3 style="font-size:1.2rem;font-weight:700;color:var(--clr-heading);">Fire Emergency Protocol</h3>
+                  <p style="color:var(--clr-muted);font-size:.85rem;">Stay calm. Act fast. Follow these steps.</p>
+                </div>
+              </div>
+              <div id="fire-accordions"></div>
+            </div>
+
+            <div id="guide-earthquake" class="guide-panel" role="tabpanel">
+              <div class="guide-header">
+                <div class="guide-icon-wrap" style="background:rgba(255,170,0,.15);font-size:2rem;">🌍</div>
+                <div>
+                  <h3 style="font-size:1.2rem;font-weight:700;color:var(--clr-heading);">Earthquake Emergency Protocol</h3>
+                  <p style="color:var(--clr-muted);font-size:.85rem;">Drop. Cover. Hold on.</p>
+                </div>
+              </div>
+              <div id="earthquake-accordions"></div>
+            </div>
+
+            <div id="guide-medical" class="guide-panel" role="tabpanel">
+              <div class="guide-header">
+                <div class="guide-icon-wrap" style="background:rgba(56,161,105,.15);font-size:2rem;">🏥</div>
+                <div>
+                  <h3 style="font-size:1.2rem;font-weight:700;color:var(--clr-heading);">Medical Emergency Protocol</h3>
+                  <p style="color:var(--clr-muted);font-size:.85rem;">First-response guidelines for critical medical situations.</p>
+                </div>
+              </div>
+              <div id="medical-accordions"></div>
+            </div>
+
+            <div id="guide-cyclone" class="guide-panel" role="tabpanel">
+              <div class="guide-header">
+                <div class="guide-icon-wrap" style="background:rgba(147,51,234,.15);font-size:2rem;">🌀</div>
+                <div>
+                  <h3 style="font-size:1.2rem;font-weight:700;color:var(--clr-heading);">Cyclone Emergency Protocol</h3>
+                  <p style="color:var(--clr-muted);font-size:.85rem;">Preparation and shelter strategies for cyclones and hurricanes.</p>
+                </div>
+              </div>
+              <div id="cyclone-accordions"></div>
+            </div>
+          </div>
+        </section>
+
+        <p class="page-hint">← Home &nbsp;·&nbsp; Tools →</p>
+      </div>
+    </section>
+
+    <!-- ========== PAGE 3 · TOOLS ========== -->
+    <section class="h-page" id="page-tools" data-page-name="tools" aria-labelledby="tools-heading">
+      <div class="h-page-inner">
+
+        <div class="page-tag">PAGE 3 / 5 · LIVE INTERACTIVE TOOLS</div>
+
+        <section id="emergency-tools" class="section" aria-labelledby="tools-heading">
+          <div class="container">
+            <div>
+              <span class="badge badge-info" style="margin-bottom:12px;">⚙️ Smart Tools</span>
+              <h2 class="section-title" id="tools-heading" style="font-size:2.4rem;">Emergency <span>Tools</span></h2>
+              <div class="divider"></div>
+            </div>
+
+            <div class="tools-grid" style="margin-bottom:28px;">
+              <div class="card" aria-label="Emergency Checklist Generator">
+                <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:4px;color:var(--clr-heading);">✅ Emergency Checklist</h3>
+                <p style="color:var(--clr-muted);font-size:.82rem;margin-bottom:18px;">Customise your go-bag or shelter-in-place checklist. Saved automatically.</p>
+
+                <div class="checklist-presets">
+                  <button class="preset-btn" onclick="loadPreset('gobag')">🎒 Go-Bag</button>
+                  <button class="preset-btn" onclick="loadPreset('shelter')">🏠 Shelter</button>
+                  <button class="preset-btn" onclick="loadPreset('medical')">💊 Medical</button>
+                  <button class="preset-btn" onclick="clearChecklist()">🗑️ Clear</button>
+                </div>
+
+                <div class="checklist-input-row">
+                  <input type="text" id="checklist-input" placeholder="Add custom item…" aria-label="New checklist item" maxlength="80" />
+                  <button class="btn btn-primary btn-sm" onclick="addChecklistItem()">Add</button>
+                </div>
+
+                <div id="checklist-items" aria-label="Checklist items" role="list"></div>
+
+                <div class="checklist-progress">
+                  <div class="progress-bar-wrap" role="progressbar" aria-label="Checklist progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="progress-bar-wrap">
+                    <div class="progress-bar-fill" id="progress-fill" style="width:0%"></div>
+                  </div>
+                  <span class="progress-text" id="progress-text">0 / 0 items completed</span>
+                </div>
+              </div>
+
+              <div class="card" aria-label="First Aid Guide">
+                <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:4px;color:var(--clr-heading);">🩺 First-Aid Guide</h3>
+                <p style="color:var(--clr-muted);font-size:.82rem;margin-bottom:16px;">Step-by-step procedures for common emergencies.</p>
+                <div class="first-aid-tabs" role="tablist">
+                  <button class="fa-tab active" data-fa="cpr">CPR</button>
+                  <button class="fa-tab" data-fa="choking">Choking</button>
+                  <button class="fa-tab" data-fa="bleeding">Bleeding</button>
+                  <button class="fa-tab" data-fa="burn">Burns</button>
+                  <button class="fa-tab" data-fa="fracture">Fracture</button>
+                </div>
+                <div id="fa-steps" style="max-height:320px;overflow-y:auto;padding-right:4px;"></div>
+              </div>
+            </div>
+
+            <div class="tools-grid">
+              <div id="map-tool">
+                <div class="map-top">
+                  <h3>🗺️ Nearby Emergency Centers</h3>
+                  <p>Live OpenStreetMap data — pulls real hospitals, shelters, police &amp; fire stations within ~5 km of your location.</p>
+                </div>
+                <div id="leaflet-map" aria-label="Interactive emergency centers map"></div>
+                <div class="map-footer">
+                  <button class="map-cat-btn active" data-cat="hospital" onclick="filterMapPins('hospital',this)">🏥 Hospitals</button>
+                  <button class="map-cat-btn" data-cat="shelter" onclick="filterMapPins('shelter',this)">🏠 Shelters</button>
+                  <button class="map-cat-btn" data-cat="police" onclick="filterMapPins('police',this)">👮 Police</button>
+                  <button class="map-cat-btn" data-cat="fire" onclick="filterMapPins('fire',this)">🚒 Fire</button>
+                  <button class="map-cat-btn map-locate-btn" onclick="locateMe()" title="Re-detect my location">📍 Locate Me</button>
+                </div>
+                <div id="map-status" class="map-status">Detecting your location…</div>
+              </div>
+
+              <div class="card quiz-card" aria-label="Survival Knowledge Quiz">
+                <div class="quiz-header">
+                  <div class="quiz-q-num" id="quiz-q-num">Question 1 of 8 · Survival Quiz</div>
+                  <div class="quiz-question" id="quiz-question">Loading question…</div>
+                </div>
+                <div class="quiz-options" id="quiz-options"></div>
+                <div class="quiz-feedback" id="quiz-feedback"></div>
+                <div class="quiz-nav">
+                  <span class="quiz-score" id="quiz-score">Score: 0</span>
+                  <button class="btn btn-outline btn-sm" id="quiz-next-btn" onclick="nextQuizQuestion()">Next →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <p class="page-hint">← Guides &nbsp;·&nbsp; Resources →</p>
+      </div>
+    </section>
+
+    <!-- ========== PAGE 4 · RESOURCES ========== -->
+    <section class="h-page" id="page-resources" data-page-name="resources" aria-labelledby="resources-heading">
+      <div class="h-page-inner">
+
+        <div class="page-tag">PAGE 4 / 5 · HOTLINES &amp; DOWNLOADS</div>
+
+        <section id="resources" class="section" aria-labelledby="resources-heading">
+          <div class="container">
+            <div>
+              <span class="badge badge-safe" style="margin-bottom:12px;">📋 Quick Reference</span>
+              <h2 class="section-title" id="resources-heading" style="font-size:2.4rem;">Emergency <span>Resources</span></h2>
+              <div class="divider"></div>
+              <p style="color:var(--clr-muted);max-width:480px;margin-bottom:28px;">Key helplines, safety tips, and downloadable guides for when you need them most.</p>
+            </div>
+
+            <h3 style="font-size:1.05rem;font-weight:700;color:var(--clr-heading);margin-bottom:16px;">📞 Emergency Hotlines</h3>
+            <div class="hotline-grid" id="hotlines-grid"></div>
+
+            <h3 style="font-size:1.05rem;font-weight:700;color:var(--clr-heading);margin:24px 0 16px;">💡 Essential Safety Tips</h3>
+            <div class="tips-grid" id="tips-grid"></div>
+
+            <h3 style="font-size:1.05rem;font-weight:700;color:var(--clr-heading);margin:24px 0 16px;">📥 Downloadable Guides</h3>
+            <div class="download-row" id="downloads-grid"></div>
+          </div>
+        </section>
+
+        <p class="page-hint">← Tools &nbsp;·&nbsp; Contact →</p>
+      </div>
+    </section>
+
+    <!-- ========== PAGE 5 · CONTACT ========== -->
+    <section class="h-page" id="page-contact" data-page-name="contact" aria-labelledby="contact-heading">
+      <div class="h-page-inner">
+
+        <div class="page-tag">PAGE 5 / 5 · GET HELP &amp; FEEDBACK</div>
+
+        <section id="contact" class="section" aria-labelledby="contact-heading">
+          <div class="container">
+            <div>
+              <span class="badge badge-info" style="margin-bottom:12px;">✉️ Get Help</span>
+              <h2 class="section-title" id="contact-heading" style="font-size:2.4rem;">Contact <span>/ Help</span></h2>
+              <div class="divider"></div>
+            </div>
+
+            <div class="contact-grid">
+              <div class="contact-info">
+                <div>
+                  <h3 style="font-size:1.2rem;font-weight:700;color:var(--clr-heading);margin-bottom:8px;">Need immediate assistance?</h3>
+                  <p style="color:var(--clr-muted);font-size:.9rem;line-height:1.7;">If you are in immediate danger, call emergency services first. Use this form to report issues, request resources, or submit feedback.</p>
+                </div>
+
+                <div class="info-block">
+                  <div class="info-icon">🆘</div>
+                  <div>
+                    <div class="info-title">Emergency Hotline</div>
+                    <div class="info-text">Call 112 (India) or 911 (US) immediately in life-threatening situations</div>
+                  </div>
+                </div>
+                <div class="info-block">
+                  <div class="info-icon">📍</div>
+                  <div>
+                    <div class="info-title">Location-Based Support</div>
+                    <div class="info-text">Enable location access to connect with nearest emergency services automatically</div>
+                  </div>
+                </div>
+                <div class="info-block">
+                  <div class="info-icon">💬</div>
+                  <div>
+                    <div class="info-title">24/7 Support Chat</div>
+                    <div class="info-text">Our AI assistant is always available. Use the voice button (bottom right) or submit this form</div>
+                  </div>
+                </div>
+                <div class="info-block">
+                  <div class="info-icon">📧</div>
+                  <div>
+                    <div class="info-title">Email Support</div>
+                    <div class="info-text">help@digitalsurvival.app · Response within 4 hours</div>
+                  </div>
+                </div>
+
+                <div id="saved-contacts-section" style="margin-top:8px;"></div>
+              </div>
+
+              <div class="card">
+                <h3 style="font-size:1.05rem;font-weight:700;color:var(--clr-heading);margin-bottom:4px;">Submit a Request</h3>
+                <p style="color:var(--clr-muted);font-size:.82rem;margin-bottom:20px;">Fill out the form below and our emergency response team will follow up.</p>
+
+                <form id="contact-form" novalidate aria-label="Emergency contact form">
+                  <div class="form-row-2">
+                    <div class="form-row" style="margin-bottom:0;">
+                      <label for="cf-name">Full Name *</label>
+                      <input type="text" id="cf-name" name="name" placeholder="Your full name" autocomplete="name" required aria-required="true" />
+                      <div class="field-error" id="err-name"></div>
+                    </div>
+                    <div class="form-row" style="margin-bottom:0;">
+                      <label for="cf-phone">Phone *</label>
+                      <input type="tel" id="cf-phone" name="phone" placeholder="+91 00000 00000" autocomplete="tel" required aria-required="true" />
+                      <div class="field-error" id="err-phone"></div>
+                    </div>
+                  </div>
+
+                  <div class="form-row">
+                    <label for="cf-email">Email Address *</label>
+                    <input type="email" id="cf-email" name="email" placeholder="you@example.com" autocomplete="email" required aria-required="true" />
+                    <div class="field-error" id="err-email"></div>
+                  </div>
+
+                  <div class="form-row">
+                    <label for="cf-type">Request Type *</label>
+                    <select id="cf-type" name="type" required aria-required="true">
+                      <option value="">— Select Type —</option>
+                      <option value="emergency">🆘 Emergency Report</option>
+                      <option value="resource">📦 Resource Request</option>
+                      <option value="medical">🏥 Medical Assistance</option>
+                      <option value="feedback">💬 Feedback / Bug Report</option>
+                      <option value="contact">👤 Add Emergency Contact</option>
+                      <option value="other">📝 Other</option>
+                    </select>
+                    <div class="field-error" id="err-type"></div>
+                  </div>
+
+                  <div class="form-row">
+                    <label for="cf-location">Your Location</label>
+                    <input type="text" id="cf-location" name="location" placeholder="City / State / Coordinates" autocomplete="address-level2" />
+                  </div>
+
+                  <div class="form-row">
+                    <label for="cf-msg">Message *</label>
+                    <textarea id="cf-msg" name="message" placeholder="Describe your situation or request in detail…" required aria-required="true" rows="4"></textarea>
+                    <div class="field-error" id="err-msg"></div>
+                  </div>
+
+                  <div class="form-check">
+                    <input type="checkbox" id="cf-save" name="save" />
+                    <label for="cf-save">Save as my emergency contact (stored locally)</label>
+                  </div>
+
+                  <div class="form-check">
+                    <input type="checkbox" id="cf-consent" name="consent" required />
+                    <label for="cf-consent">I confirm this information is accurate *</label>
+                  </div>
+                  <div class="field-error" id="err-consent"></div>
+
+                  <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px;">
+                    📤 Submit Emergency Request
+                  </button>
+                </form>
+
+                <div class="form-success" id="form-success" role="alert" aria-live="assertive">
+                  ✅ Request submitted successfully! Our team will contact you within 15 minutes.
+                </div>
+              </div>
+            </div>
+
+            <p style="text-align:center;color:var(--clr-muted);margin-top:32px;font-size:.8rem;">
+              © 2025 Digital Survival Companion · In an emergency, always call 112 first.
+            </p>
+          </div>
+        </section>
+
+        <p class="page-hint">← Resources</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================
+       SOS MODAL
+  ===================================================== -->
+  <div id="sos-modal" role="dialog" aria-modal="true" aria-labelledby="sos-title" onclick="if(event.target===this)closeSOSModal()">
+    <div class="sos-modal-box">
+      <div class="sos-modal-icon">🆘</div>
+      <div class="sos-modal-title" id="sos-title">Emergency SOS</div>
+      <div class="sos-modal-sub">Select the type of emergency to connect with help immediately</div>
+      <div class="sos-actions">
+        <a href="tel:102" class="sos-action">
+          <span class="sa-icon">🚑</span>
+          <span class="sa-label">Medical</span>
+          <span class="sa-num">102</span>
+        </a>
+        <a href="tel:101" class="sos-action">
+          <span class="sa-icon">🔥</span>
+          <span class="sa-label">Fire</span>
+          <span class="sa-num">101</span>
+        </a>
+        <a href="tel:100" class="sos-action">
+          <span class="sa-icon">👮</span>
+          <span class="sa-label">Police</span>
+          <span class="sa-num">100</span>
+        </a>
+        <a href="tel:112" class="sos-action">
+          <span class="sa-icon">🌐</span>
+          <span class="sa-label">All Emergencies</span>
+          <span class="sa-num">112</span>
+        </a>
+      </div>
+      <button class="sos-close" onclick="closeSOSModal()">✕ Close and stay on page</button>
+    </div>
+  </div>
+
+  <!-- Voice FAB -->
+  <button id="voice-fab" aria-label="Voice assistant — click to speak" title="Voice assistant (Alt+V)">🎙️</button>
+  <div id="voice-panel" role="dialog" aria-label="Voice assistant panel">
+    <div id="voice-panel-head">
+      <strong>🎙️ Voice Assistant</strong>
+      <button id="voice-panel-close" aria-label="Close panel">✕</button>
+    </div>
+    <div id="voice-transcript">Say a command — e.g. "go to tools", "show flood guide", "sos", "dark mode"…</div>
+    <div id="voice-commands-list"></div>
+  </div>
+  <div id="voice-tooltip" role="status" aria-live="polite"></div>
+
+  <!-- Leaflet -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
